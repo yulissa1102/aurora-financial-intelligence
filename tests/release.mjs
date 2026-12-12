@@ -52,10 +52,18 @@ const sample = async (bp, expected, save = false) => {
     await field.fill(val)
     assert.equal(await field.inputValue(), val)
   }
-  await click('Run Simulation')
-  await p.getByText(/VaR \/ CVaR/).waitFor()
+  // The previous VaR row can still be visible just before React starts the new
+  // worker. Wait for this run, then read a single completed result snapshot.
+  await Promise.all([p.waitForEvent('worker'), click('Run Simulation')])
+  const result = await p.waitForFunction((tailRisk) => {
+    const panel = document.querySelector('aside.right')?.innerText.replace(/\s+/g, ' ')
+    return panel?.includes('VaR / CVaR') && panel.includes(tailRisk) && !panel.includes('Running…')
+      ? panel
+      : null
+  }, expected.at(-1))
+  const out = await result.jsonValue()
+  await result.dispose()
   if (save) await shot('scenario', 850)
-  const out = await right()
   console.log('Lab', bp, out.slice(0, 340))
   for (const val of expected) assert.ok(out.includes(val), val + ' missing')
   assert.equal(await p.locator('.right select').last().inputValue(), '10000')
