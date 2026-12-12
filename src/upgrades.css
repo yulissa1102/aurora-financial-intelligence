@@ -1,0 +1,603 @@
+/* Market tape and contextual controls */
+.marketTape,
+.portfolioLink,
+.quickTheme,
+.status,
+.pin span small {
+  display: none;
+}
+@media (min-width: 901px) {
+  main {
+    --tape: clamp(28px, 3.4vh, 39px);
+    --dock: clamp(50px, 6.5vh, 88px);
+    --bottom: calc(var(--tape) + var(--dock) + 35px);
+  }
+  .marketTape {
+    pointer-events: auto;
+    position: absolute;
+    display: flex;
+    align-items: stretch;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    height: var(--tape);
+    font-size: clamp(10px, 0.78vw, 13px);
+    color: #bdc9d9;
+    background: #050911e6;
+    border-top: 1px solid var(--edge);
+    white-space: nowrap;
+  }
+  .stamp,
+  .stopTape {
+    color: var(--gold);
+    padding: 0 18px;
+    letter-spacing: 0.06em;
+    font-size: 10px;
+    border-right: 1px solid var(--edge);
+  }
+  .stamp span {
+    color: var(--muted);
+    font: 10px 'IBM Plex Mono';
+  }
+  .stopTape {
+    border-left: 1px solid var(--edge);
+    color: var(--muted);
+  }
+  .tapeWindow {
+    overflow: hidden;
+    mask-image: linear-gradient(90deg, transparent, #000 2.5% 97.5%, transparent);
+  }
+  .tapeTrack,
+  .reel {
+    width: max-content;
+    display: flex;
+    height: 100%;
+  }
+  .tapeTrack {
+    animation: marketScroll 127s linear infinite;
+    will-change: transform;
+  }
+  .tapeWindow:hover .tapeTrack,
+  .frozen .tapeTrack,
+  .tapeWindow:focus-within .tapeTrack {
+    animation-play-state: paused;
+  }
+  .reduced .tapeWindow {
+    overflow: auto;
+    scrollbar-width: none;
+  }
+  .reel button {
+    gap: 0.8em;
+    padding-inline: 1.35em;
+  }
+  .reel button:before {
+    content: '';
+    width: 1px;
+    height: 10px;
+    margin-right: 1.25em;
+    background: var(--edge);
+  }
+  nav.glass {
+    bottom: calc(var(--tape) + 11px);
+    padding: 5px 7px;
+    border-radius: 18px;
+  }
+  nav button {
+    height: var(--dock);
+    gap: 5px;
+    border-radius: 13px;
+  }
+  .tools {
+    bottom: calc(var(--bottom) + 1px);
+  }
+  .interface .copilot,
+  .portfolioLink {
+    bottom: calc(var(--tape) + var(--dock) / 2 + 16px);
+    transform: translateY(50%);
+  }
+  .interface .portfolioLink {
+    position: absolute;
+    left: var(--pad);
+    color: #c2ccdc;
+    font-size: 12px;
+    text-align: left;
+    gap: 12px;
+  }
+  .portfolioLink svg {
+    color: var(--gold);
+  }
+  .portfolioLink small {
+    display: block;
+    font-size: 12px;
+    margin-top: 3px;
+    white-space: pre;
+  }
+  .portfolioLink b {
+    color: var(--up);
+    font-weight: 450;
+  }
+  header .status {
+    position: static;
+    transform: none;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: center;
+    gap: 4px;
+    padding-left: clamp(13px, 1.55vw, 32px);
+    border-left: 1px solid var(--edge);
+  }
+  .status > span {
+    font-size: 13px;
+    color: #dfe6f1;
+  }
+  header .status small {
+    position: static;
+    white-space: nowrap;
+    width: auto;
+    font-size: 10px;
+  }
+  .status .dot {
+    height: 5px;
+    width: 5px;
+    margin-right: 8px;
+  }
+  .quickTheme {
+    display: flex;
+  }
+  .marketList .name {
+    position: relative;
+  }
+  .marketList:first-child .name:has(.flag):before {
+    content: '';
+    position: absolute;
+    left: 11px;
+    top: calc(50% + 2px);
+    border-radius: 50%;
+    border: 1px solid #101721;
+    width: 5px;
+    height: 5px;
+    background: #7b8799;
+    z-index: 2;
+  }
+  .marketList:first-child .quote[data-session='open'] .name:has(.flag):before {
+    background: var(--up);
+  }
+
+  .spark path[stroke] {
+    stroke-dasharray: 480;
+    animation: drawline 1.2s cubic-bezier(0.19, 1, 0.22, 1);
+  }
+}
+@keyframes drawline {
+  from {
+    stroke-dashoffset: 480;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+@keyframes marketScroll {
+  to {
+    transform: translateX(-50%);
+  }
+}
+@media (min-width: 1170px) {
+  .portfolioLink {
+    display: flex;
+  }
+}
+@media (min-width: 901px) and (max-height: 820px) {
+  .tools {
+    padding-block: 1px;
+  }
+  .tools button {
+    height: 29px;
+  }
+  .quote {
+    height: 3.85vh;
+  }
+  aside {
+    top: calc(var(--bar) + 2.4vh);
+  }
+  .marketList + .marketList {
+    padding-top: 1.5vh;
+    margin-top: 1vh;
+  }
+}
+@media (min-width: 901px) and (max-width: 1140px) {
+  header .status {
+    display: none;
+  }
+}
+@media (hover: hover) {
+  .pin:hover span,
+  .pin:focus-visible span {
+    background: #08101cf5;
+    padding: 10px 12px;
+    border: 1px solid #ebc48761;
+    border-radius: 7px;
+  }
+  .pin:hover span small,
+  .pin:focus-visible span small {
+    display: block;
+    font-size: 10px;
+    font-weight: 400;
+    line-height: 1.65;
+    margin-top: 5px;
+    color: #c2cede;
+  }
+}
+.cityHead {
+  margin-bottom: 5px;
+  justify-content: space-between;
+}
+.cityHead h2 {
+  margin: 0;
+}
+.flowTotals {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  color: var(--muted);
+  font-size: 11px;
+  margin: 14px 0 8px;
+}
+.flowTotals div:nth-child(2) {
+  text-align: center;
+}
+.flowTotals div:last-child {
+  text-align: right;
+}
+.flowTotals b {
+  display: block;
+  font-size: clamp(19px, 1.65vw, 29px);
+  margin-top: 4px;
+}
+.ice {
+  color: var(--ice);
+}
+.flowMeter {
+  height: 3px;
+  background: var(--gold);
+  border-radius: 8px;
+  margin-bottom: 7px;
+}
+.flowMeter i {
+  display: block;
+  height: 100%;
+  background: var(--ice);
+  box-shadow: 1px 0 0 1px #0a1220;
+  transition: width 0.45s ease;
+}
+.cityPanel .pair {
+  font-size: 12px;
+  padding: 7px 0;
+}
+.cityPanel select {
+  max-width: 53%;
+}
+.exposureNotes {
+  padding: 6px 0 11px;
+  margin-bottom: 6px;
+  font-size: 12px;
+}
+.exposureNotes p {
+  font-size: 12px;
+}
+.comparison .pair {
+  flex-wrap: wrap;
+}
+.newsEntry {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.newsEntry button {
+  flex: 1;
+  display: flex;
+  align-items: baseline;
+  text-align: left;
+  font-size: 11.5px;
+  color: var(--muted);
+  padding: 8px 0;
+  line-height: 1.45;
+  justify-content: flex-start;
+}
+.newsEntry b {
+  flex: none;
+  font: 11px 'IBM Plex Mono';
+}
+.newsEntry.active button,
+.newsEntry button:hover {
+  color: var(--gold);
+}
+.replayScrub {
+  display: flex;
+  position: relative;
+  min-width: 0;
+  align-items: center;
+}
+.replayScrub input {
+  width: 100%;
+}
+.replayScrub .milestone {
+  position: absolute;
+  top: 10px;
+  transform: translateX(-50%);
+  width: 14px;
+  height: 10px;
+}
+.milestone:after {
+  content: '';
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--gold);
+  box-shadow: 0 0 6px var(--gold);
+}
+.history .event {
+  padding: 10px 0;
+}
+
+header {
+  background: linear-gradient(#05090fff, #060b12f5);
+  backdrop-filter: blur(13px);
+}
+header:after {
+  position: absolute;
+  content: '';
+  inset: 100% 0 auto;
+  height: min(2.3vh, 26px);
+  background: linear-gradient(#060b129e, transparent);
+  pointer-events: none;
+}
+.planet {
+  font-size: clamp(11px, 0.85vw, 15px);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  background: #040b15af;
+}
+.planet.gold {
+  outline: 1px solid #d4b48385;
+}
+.mode6 .left h3 button {
+  width: auto;
+  white-space: nowrap;
+  font-size: 11px;
+  margin-left: auto;
+  text-transform: none;
+  letter-spacing: 0;
+}
+#mixes {
+  scroll-margin-block: 18px;
+}
+.mix {
+  margin: 14px 0;
+  font-size: 13px;
+}
+.mix summary {
+  overflow-wrap: anywhere;
+  color: var(--gold);
+  padding: 6px 0;
+}
+.comparisonTable {
+  width: 100%;
+  font-family: 'IBM Plex Mono';
+  font-size: 12px;
+  text-align: right;
+  margin-block: 10px;
+}
+.comparisonTable th {
+  color: var(--muted);
+  font-weight: 400;
+}
+.comparisonTable td,
+.comparisonTable th {
+  padding: 3px 0;
+}
+.comparisonTable :is(th, td):first-child {
+  text-align: left;
+  font-family: inherit;
+}
+.mode4 .tabs.mini {
+  display: flex;
+  gap: 2px;
+}
+.mode4 .tabs.mini button {
+  padding: 7px 3px;
+  flex: 1;
+  font-size: clamp(10px, 0.79vw, 13px);
+}
+.region {
+  position: relative;
+  padding-left: 18px;
+}
+.region summary {
+  position: absolute;
+  left: 0;
+  top: 7px;
+  font-size: 12px;
+  color: var(--muted);
+}
+.region small {
+  display: block;
+  padding: 1px 0 9px;
+}
+.region button {
+  font-size: 12px;
+}
+
+@media (min-width: 901px) and (max-width: 1190px) {
+  .mode6 .left h3 {
+    gap: 6px;
+    letter-spacing: 0.06em;
+  }
+}
+@media (min-width: 901px) and (max-height: 950px) {
+  .mode6 .slider {
+    padding: 7px 0;
+    gap: 7px;
+  }
+  .mode6 #mixes {
+    margin-top: 8px;
+  }
+}
+@media (max-width: 470px) {
+  .portrait .transport {
+    width: 97%;
+    gap: 1px;
+    justify-content: space-around;
+  }
+  .portrait .transport button {
+    width: 27px;
+    flex-shrink: 0;
+  }
+  .portrait .transport input {
+    width: auto;
+    min-width: 24px;
+    flex: 1;
+  }
+}
+/* Increase reading size on large, unscaled presentation displays.
+   Keep the scene in device coordinates for ray casting and export. */
+@media (min-width: 2200px) and (min-height: 1250px) {
+  main {
+    --display-scale: 1.2;
+    --pad: 46px;
+    --bar: 90px;
+    --tape: 34px;
+    --dock: 72px;
+  }
+  main > .interface,
+  main > .tools,
+  main > .chat,
+  .shade > .modal,
+  main > .intro {
+    zoom: var(--display-scale);
+  }
+  main .workspace {
+    top: 118px;
+    max-height: 810px;
+  }
+  main .quote {
+    height: 47px;
+  }
+  main .marketList + .marketList {
+    margin-top: 15px;
+    padding-top: 22px;
+  }
+  main .analytics .history {
+    bottom: calc(var(--bottom) + 136px);
+  }
+  main .chat {
+    bottom: 160px;
+    max-height: 700px;
+  }
+  main .modal {
+    max-height: 870px;
+  }
+  main aside {
+    top: 126px;
+  }
+  main .timeline {
+    bottom: calc(var(--bottom) + 17px);
+  }
+  main:not(.movie) .pin span {
+    font-size: clamp(16px, 0.7vw, 28px);
+  }
+  main:not(.movie) .pin span small {
+    font-size: clamp(12px, 0.52vw, 19px);
+  }
+  main:not(.movie) .pin.major {
+    width: calc(var(--r) * var(--display-scale));
+    height: calc(var(--r) * var(--display-scale));
+    margin: calc(var(--r) * var(--display-scale) * -0.5);
+  }
+  main .planet {
+    font-size: clamp(15px, 0.64vw, 24px);
+  }
+}
+@media (min-width: 2750px) and (min-height: 1550px) {
+  main {
+    --display-scale: 1.42;
+  }
+}
+@media (min-width: 3250px) and (min-height: 1820px) {
+  main {
+    --display-scale: 1.65;
+  }
+}
+@media (min-width: 3650px) and (min-height: 2070px) {
+  main {
+    --display-scale: 1.85;
+  }
+}
+
+.gestureGuide > div {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  padding: 13px 0;
+  border-bottom: 1px solid var(--edge);
+}
+.gestureGuide svg {
+  color: var(--gold);
+  width: 20px;
+  height: 20px;
+}
+.gestureGuide strong {
+  font-size: 13px;
+  font-weight: 530;
+}
+.gestureGuide small {
+  display: block;
+  font-size: 12px;
+  line-height: 1.55;
+  margin-top: 4px;
+  color: #a7b5c8;
+}
+.gestureHelp {
+  font-size: 12px;
+}
+.pointer {
+  width: 26px;
+  height: 26px;
+  border: 1px solid #ffe0a8;
+  box-shadow:
+    0 0 13px #f5d6a145,
+    inset 0 0 8px #f5d6a139;
+}
+.pointer:before,
+.pointer:after {
+  content: '';
+  position: absolute;
+  border-radius: 50%;
+}
+.pointer:before {
+  inset: 10px;
+  background: #fff0cb;
+}
+.pointer:after {
+  inset: -5px;
+  background: conic-gradient(#f5d6a1 var(--progress, 0deg), #eedcba26 0);
+  mask: radial-gradient(closest-side, transparent 76%, black 80%);
+}
+.pointer:not(.holding):after {
+  display: none;
+}
+button[data-hand-target] {
+  outline: 1px solid #f5d6a1ad;
+  outline-offset: 3px;
+}
+.pin[data-hand-target] {
+  outline-width: 2px;
+  outline-offset: 7px;
+  z-index: 4;
+}
+.gestureHint {
+  background: #0c131ef2;
+  color: #f0d6aa;
+  border: 1px solid #d4b48347;
+  max-width: 92vw;
+  line-height: 1.5;
+}

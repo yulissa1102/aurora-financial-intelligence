@@ -1,0 +1,43 @@
+node_modules/
+.local/
+.venv/
+.env
+dist/
+*.sqlite*
+__pycache__/
+.DS_Store
+.checkpoints/
+*.log
+
+AURORA-Portfolio.zip
+
+# Local configuration, access credentials and release outputs
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pyc
+*.zip
+*.tsbuildinfo
+.vscode/
+.idea/
+.cache/
+.pytest_cache/
+coverage/
+# MediaPipe runtime copied from npm. Weights downloaded separately by the user.
+public/wasm/
+public/hand_landmarker.task
+# Private working notes, earlier captures and non-release tooling
+/PROGRESS.md
+/docs/screenshots/
+/docs/*.mp4
+/docs/*.webm
+/docs/QA.md
+/docs/PORTFOLIO.md
+/docs/SHOWCASE.md
+/scripts/checkpoint.sh
+/scripts/package.py
+/scripts/social.sh
+/tests/video.mjs
+/tests/reel.mjs

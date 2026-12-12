@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#05070b" />
+    <title>AURORA — Global Financial Intelligence</title>
+    <link rel="icon" href="/aurora.svg" />
+    <style>
+      body {
+        background: #05070b;
+        margin: 0;
+        color: #ebd3aa;
+      }
+      #load {
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        letter-spacing: 0.55em;
+        font: 22px Georgia;
+        animation: breathe 2s infinite alternate;
+      }
+      @keyframes breathe {
+        from {
+          opacity: 0.35;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div id="root"><div id="load">A U R O R A</div></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
