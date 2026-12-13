@@ -18,6 +18,8 @@ For an independent reconstruction, use separate new parent folders for the Git c
 
 ## Scope
 
-The command, display, interaction, flow and module tests use port 5173. The camera test loads the optional local model against synthetic video. The hand-control test uses synthetic landmarks. Run `npm run setup:gestures` before those two tests, followed by `node tests/camera.mjs` and `node --import tsx tests/handControl.mjs`. They check track shutdown, open-palm targeting, the V gesture and thumb pause/resume. They cannot establish real-world recognition accuracy.
+The command, display, interaction, flow and module tests use port 5173. The camera test loads the optional local model against synthetic video. The hand-control test uses synthetic landmarks. Run `npm run setup:gestures` before those two tests, followed by `node tests/camera.mjs` and `node --import tsx tests/handControl.mjs`. They check track shutdown, open-palm targeting, the V gesture and thumb pause/resume.
 
-The endurance script samples heap and resource counts during a short run. It cannot rule out all leaks. Local checks do not establish sustained GPU performance on other devices, production security, physical camera or microphone behaviour, Safari or Windows support, uninterrupted provider access or paid model quality.
+In a separate hands-on test with a physical webcam, Yulissa Zhang found that AURORA recognised her gestures reliably.
+
+The endurance script samples heap and resource counts during a short run. It cannot rule out all leaks. Local checks do not establish sustained GPU performance on other devices, production security, microphone behaviour, Safari or Windows support, uninterrupted provider access or paid model quality.

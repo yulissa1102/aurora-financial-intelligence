@@ -10,11 +10,7 @@ How much interest rate risk would a portfolio shed by holding more cash, and how
 
 ## 60-second walkthrough
 
-Imagine a portfolio review before a rate decision. A colleague suggests raising cash from 5% to 20%. You need to explain both the protection and its cost.
-
-1. **0–20 s** · Open **Scenario Lab**. Compare a neutral scenario with a 100 basis point rate rise on USD 100,000.
-2. **20–40 s** · In **AI Copilot**, enter `Set Cash to 20%`. Close the chat to inspect all ten weights and the risk–return curve in **Portfolio Galaxy**.
-3. **40–60 s** · Return to **Scenario Lab**. Repeat the shock. Compare the dollar impact with the one-year return available before the shock.
+https://github.com/user-attachments/assets/0192bd08-aa42-4a3f-81e8-fc23b65058fc
 
 ## Featured analysis
 
@@ -107,4 +103,8 @@ See [financial methods](docs/MODELS.md), [sources and attribution](docs/SOURCES.
 
 React, TypeScript, Vite, Zustand, Three.js / GLSL, ECharts and Web Workers power the interface. FastAPI, HTTPX and SQLite handle optional data and AI requests. [Architecture](docs/ARCHITECTURE.md) · [Deployment](docs/DEPLOYMENT.md) · [Verification](docs/VERIFICATION.md)
 
-Tested on Apple silicon, macOS 15.2, Node 24.24.0, npm 10.9.2, Python 3.12.10 and Chrome 159.0.8154.58 via Playwright. Run `npm test`, `.venv/bin/python -m unittest discover -s tests` and `npm run build`. With the default demo running, use `npm run test:release` in a second terminal. Without WebGL 2, use the analysis panels. Physical camera accuracy, speech, Safari, Windows and a paid OpenAI call were not verified.
+Tested on Apple silicon, macOS 15.2, Node 24.24.0, npm 10.9.2, Python 3.12.10 and Chrome 159.0.8154.58 via Playwright. Run `npm test`, `.venv/bin/python -m unittest discover -s tests` and `npm run build`. With the default demo running, use `npm run test:release` in a second terminal. Without WebGL 2, use the analysis panels.
+
+**Gesture control** · Yulissa tested the controls with a physical webcam and found that AURORA recognised her gestures reliably.
+
+Speech recognition, Safari, Windows and paid OpenAI calls were outside the scope of these tests.

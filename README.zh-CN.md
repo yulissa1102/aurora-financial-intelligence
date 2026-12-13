@@ -10,11 +10,7 @@
 
 ## 一分钟了解项目
 
-假设你正在准备利率决议前的组合评审。团队建议把现金仓位从 5% 提高到 20%。你需要同时说明这项调整能抵御多少损失，以及持有更多现金的代价。
-
-1. **0–20 秒** · 进入 **Scenario Lab**，用 10 万美元组合比较基准情景和加息 100 个基点的结果。
-2. **20–40 秒** · 在 **AI Copilot** 输入 `Set Cash to 20%`。关闭对话框，在 **Portfolio Galaxy** 查看十类资产的新权重和风险收益曲线。
-3. **40–60 秒** · 回到 **Scenario Lab** 重跑相同情景，对照两套配置的冲击损益与基准年预期收益率。
+https://github.com/user-attachments/assets/0192bd08-aa42-4a3f-81e8-fc23b65058fc
 
 ## 分析案例
 
@@ -107,4 +103,8 @@ npm run dev
 
 前端使用 React、TypeScript、Vite、Zustand、Three.js / GLSL、ECharts 和 Web Workers。FastAPI、HTTPX 与 SQLite 处理可选数据和 AI 请求。[系统架构](docs/ARCHITECTURE.md) · [部署指南](docs/DEPLOYMENT.md) · [验证记录](docs/VERIFICATION.md)
 
-测试环境为 Apple 芯片 Mac、macOS 15.2、Node 24.24.0、npm 10.9.2、Python 3.12.10，以及 Playwright 驱动的 Chrome 159.0.8154.58。执行 `npm test`、`.venv/bin/python -m unittest discover -s tests` 和 `npm run build`。默认演示启动后，可在另一终端运行 `npm run test:release`。不支持 WebGL 2 时仍能使用分析面板。未实测真人手势准确率、语音、Safari、Windows 或付费 OpenAI 调用。
+测试环境为 Apple 芯片 Mac、macOS 15.2、Node 24.24.0、npm 10.9.2、Python 3.12.10，以及 Playwright 驱动的 Chrome 159.0.8154.58。执行 `npm test`、`.venv/bin/python -m unittest discover -s tests` 和 `npm run build`。默认演示启动后，可在另一终端运行 `npm run test:release`。不支持 WebGL 2 时仍能使用分析面板。
+
+**手势控制** · 作者 Yulissa Zhang 已使用实体摄像头实测，手势识别稳定，操作体验良好。
+
+本次测试范围不包括语音识别、Safari、Windows 和付费 OpenAI 调用。
